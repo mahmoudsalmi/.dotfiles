@@ -22,6 +22,13 @@ return {
     config = function()
       local capabilities = require('blink.cmp').get_lsp_capabilities()
 
+      -- ── Filetypes ───────────────────────────────────────────────────────────
+      vim.filetype.add({
+        extension = {
+          bu = "yaml",
+        },
+      })
+
       -- ── Diagnostic display ──────────────────────────────────────────────────
       vim.diagnostic.config({
         underline        = true,
@@ -46,7 +53,21 @@ return {
         cmd = { "clangd", "--background-index", "--clang-tidy" },
       })
 
+      -- YAML: schema validation for *.bu files.
+      -- TODO: replace the placeholder key with the real schema URL
+      -- (schemas map is { [schemaUrl] = glob }).
+      vim.lsp.config("yamlls", {
+        settings = {
+          yaml = {
+            schemas = {
+              ["https://githubusercontent.com"] = "*.bu",
+            },
+          },
+        },
+      })
+
       vim.lsp.enable("clangd")
+      vim.lsp.enable("yamlls")
 
       require 'mason'.setup({
         ui = {
@@ -58,7 +79,7 @@ return {
         }
       })
       require('mason-tool-installer').setup({
-        ensure_installed = { 'tree-sitter-cli' },
+        ensure_installed = { 'tree-sitter-cli', 'yaml-language-server' },
         run_on_start = true,
         auto_update = false,
       })
