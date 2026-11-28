@@ -54,13 +54,12 @@ return {
       })
 
       -- YAML: schema validation for *.bu files.
-      -- TODO: replace the placeholder key with the real schema URL
-      -- (schemas map is { [schemaUrl] = glob }).
+      -- Butane (CoreOS/Fedora CoreOS) configs. Community schema by Relativ-IT.
       vim.lsp.config("yamlls", {
         settings = {
           yaml = {
             schemas = {
-              ["https://githubusercontent.com"] = "*.bu",
+              ["https://raw.githubusercontent.com/Relativ-IT/Butane-Schemas/Release/Butane-Schema.json"] = "*.bu",
             },
           },
         },
