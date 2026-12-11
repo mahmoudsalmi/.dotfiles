@@ -162,6 +162,26 @@ local config = {
     "-data", workspace_dir,
   },
 
+  -- JDTLS reads the Gradle wrapper checksum allowlist from initializationOptions.
+  init_options = {
+    settings = {
+      java = {
+        imports = {
+          gradle = {
+            wrapper = {
+              checksums = {
+                {
+                  sha256 = "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+                  allowed = true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+
   -- Root is selected from build markers above, independently of per-module .sdkmanrc files.
   root_dir = project_root,
 
@@ -179,6 +199,18 @@ local config = {
       referencesCodeLens      = { enabled = false },
       -- Run Gradle on the project's SDKMAN JDK, independently of the JDTLS server JVM.
       import = { gradle = { enabled = true, wrapper = { enabled = true }, java = { home = project_java_home } } },
+      imports = {
+        gradle = {
+          wrapper = {
+            checksums = {
+              {
+                sha256 = "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+                allowed = true,
+              },
+            },
+          },
+        },
+      },
       configuration = {
         updateBuildConfiguration = "interactive",
         runtimes = (function()
