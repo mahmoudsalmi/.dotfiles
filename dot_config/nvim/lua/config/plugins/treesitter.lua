@@ -9,6 +9,7 @@ return {
         or vim.fn.executable("clang") == 1
       local parsers = {
         "c",
+        "bicep",
         "lua",
         "vim",
         "vimdoc", "query",
@@ -34,6 +35,9 @@ return {
         "diff",
         "regex",
       }
+
+      -- Neovim does not currently detect Bicep files by extension.
+      vim.filetype.add({ extension = { bicep = "bicep" } })
 
       -- The current nvim-treesitter API no longer has the legacy `configs`
       -- module. Install parsers explicitly, and enable Neovim's native
