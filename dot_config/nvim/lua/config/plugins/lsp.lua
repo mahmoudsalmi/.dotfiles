@@ -26,6 +26,8 @@ return {
       vim.filetype.add({
         extension = {
           bu = "yaml",
+          -- JBang JShell scripts use Java syntax and can use the Java LSP.
+          jsh = "java",
         },
       })
 
@@ -38,7 +40,7 @@ return {
         severity_sort    = true,
         float            = {
           border = "rounded",
-          source = true, -- show "eslint", "jdtls", etc. in the float
+          source = true, -- show the diagnostic source in the float
         },
       })
 
@@ -84,9 +86,9 @@ return {
       })
       require 'mason-lspconfig'.setup({
         ensure_installed = {},
-        -- These servers are started manually from after/ftplugin/ with
-        -- runtime detection (fnm, sdkman) and must not be auto-enabled:
-        automatic_enable = { exclude = { "denols", "ts_ls", "jdtls" } },
+        -- TypeScript servers are started manually from after/ftplugin/ with
+        -- runtime detection (fnm); IntelliJ LSP manages Java/Kotlin itself.
+        automatic_enable = { exclude = { "denols", "ts_ls" } },
       })
 
 

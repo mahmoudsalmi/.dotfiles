@@ -1,8 +1,8 @@
 return {
   {
-    "mfussenegger/nvim-jdtls",
-    ft = "java", -- only load for Java files
-    -- JDTLS itself is installed via Mason: :MasonInstall jdtls
-    -- All configuration lives in after/ftplugin/java.lua
+    "JetBrains/intellij-lsp.nvim",
+    -- Must load at startup so it can import the generated Gradle sandbox
+    -- before a Java source buffer is opened.
+    opts = {},
   },
 }

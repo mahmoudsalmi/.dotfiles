@@ -1,6 +1,6 @@
 -- lua/config/plugins/lint.lua
 -- nvim-lint: use project-local oxlint (preferred) or eslint for Node TS/JS.
--- Deno diagnostics come from denols; Java diagnostics come from JDTLS.
+-- Deno diagnostics come from denols; Java/Kotlin diagnostics come from IntelliJ LSP.
 
 return {
   "mfussenegger/nvim-lint",

@@ -1,9 +1,9 @@
 -- lua/config/plugins/format.lua
--- conform.nvim: unified format-on-save for Java, Deno, and Node TS/JS.
+-- conform.nvim: unified format-on-save for Java/Kotlin, Deno, and Node TS/JS.
 -- Replaces the raw BufWritePre in lsp.lua.
 --
 -- Formatters:
---   Java       → JDTLS (via lsp_format = "prefer")
+--   Java/Kotlin → attached LSP (IntelliJ LSP, via lsp_format = "prefer")
 --   Deno TS/JS → deno fmt     (only when deno.json found in project tree)
 --   Node TS/JS → oxfmt (only when package.json found, no deno.json)
 --   Everything else → LSP fallback if the server supports textDocument/formatting
@@ -56,8 +56,9 @@ return {
 
       -- ── Formatters by filetype ──────────────────────────────────────────────
       formatters_by_ft = {
-        -- Java: delegate entirely to JDTLS
+        -- Java/Kotlin: delegate to the attached IntelliJ LSP.
         java = { lsp_format = "prefer" },
+        kotlin = { lsp_format = "prefer" },
 
         -- TS/JS: try deno_fmt first, then project-local oxfmt.
         -- stop_after_first means only one runs per save.
