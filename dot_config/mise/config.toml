@@ -59,9 +59,9 @@ description = "Validate user Pi settings against the schema matching the active 
 run = 'node "$HOME/.config/mise/scripts/validate-pi-settings.mjs"'
 
 [tasks."pi:update"]
-description = "Select a Mise Pi version (default latest), install it, and validate settings"
+description = "Update Mise-managed Pi and all configured extensions, then validate settings"
 usage = '''
 flag "--version <version>" default="latest" help="Release version/prefix, or latest (default)"
-flag "--dry-run" help="Preview the selected version without changing the pin or installing"
+flag "--dry-run" help="Preview the Pi version only; skip installs and extension updates"
 '''
 run = 'node "$HOME/.config/mise/scripts/update-pi.mjs"'

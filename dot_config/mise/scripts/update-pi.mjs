@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Select/install a Mise-managed Pi version, then validate Pi settings against its release schema.
-// This changes only the global Mise Pi version pin and installed Pi version; it does not run Pi package updates.
+// Select/install a Mise-managed Pi version, reconcile Pi extension packages, then validate settings.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -46,25 +45,24 @@ if (/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(requested) && requested !== resol
   fail(`requested exact version ${requested}, but Mise resolved ${resolved}; pin was not changed.`);
 }
 
-let currentVersion;
-try {
+function activePiVersion() {
   const activePi = run("mise", ["which", "pi"], { capture: true });
   if (!fs.existsSync(activePi)) fail("Mise's active Pi executable is missing.");
-  currentVersion = run(activePi, ["--version"], { capture: true });
+  return { path: activePi, version: run(activePi, ["--version"], { capture: true }) };
+}
+
+let currentVersion;
+try {
+  currentVersion = activePiVersion().version;
 } catch {
   fail("could not determine the currently active Pi version.");
 }
 
 console.log(`Mise Pi version: ${currentVersion} -> ${resolved}${dryRun ? " (dry run)" : ""}`);
-if (currentVersion === resolved) {
-  console.log("Pi is already at the selected version; checking settings anyway.");
-  if (!dryRun) run("mise", ["run", "pi:settings-check"]);
-  else console.log("Dry run only: no version pin or installation was changed.");
-  process.exit(0);
-}
 if (dryRun) {
-  run("mise", ["use", "--global", "--pin", "--dry-run", `pi@${resolved}`]);
-  console.log("Dry run only: no version pin or installation was changed.");
+  if (currentVersion !== resolved) run("mise", ["use", "--global", "--pin", "--dry-run", `pi@${resolved}`]);
+  else console.log("Pi is already at the selected version.");
+  console.log("Dry run only: extension packages will not be updated.");
   process.exit(0);
 }
 
@@ -76,13 +74,15 @@ if (currentVersion !== resolved) {
   console.log(`If rollback is needed: mise run pi:update --version ${currentVersion}`);
 }
 
-let activePi;
+let installed;
 try {
-  activePi = run("mise", ["which", "pi"], { capture: true });
-  const installedVersion = run(activePi, ["--version"], { capture: true });
-  if (installedVersion !== resolved) fail(`expected Pi ${resolved} after Mise install, found ${installedVersion}.`);
+  installed = activePiVersion();
+  if (installed.version !== resolved) fail(`expected Pi ${resolved} after Mise install, found ${installed.version}.`);
 } catch {
   fail("could not verify the Pi version after the Mise operation.");
 }
 
+console.log("Reconciling all configured Pi extension packages...");
+run(installed.path, ["update", "--extensions"]);
+console.log("Validating user Pi settings against the selected Pi release...");
 run("mise", ["run", "pi:settings-check"]);
