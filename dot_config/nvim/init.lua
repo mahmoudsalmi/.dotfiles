@@ -56,8 +56,44 @@ vim.keymap.set("n", "<M-k>", ":cprev<CR>")
 -- Buffer navigation
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
-vim.keymap.set("n", "<space>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+vim.keymap.set("n", "<space>bc", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
+vim.keymap.set("n", "<space>bd", "<cmd>bdelete<CR>", { desc = "Close current buffer (legacy)" })
 vim.keymap.set("n", "<space>bb", "<cmd>b#<CR>", { desc = "Alternate buffer" })
+vim.keymap.set("n", "<space>bo", function()
+  local current = vim.api.nvim_get_current_buf()
+  local closed, modified = 0, 0
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    if bufnr ~= current and vim.bo[bufnr].buflisted then
+      if vim.bo[bufnr].modified then
+        modified = modified + 1
+      else
+        vim.api.nvim_buf_delete(bufnr, {})
+        closed = closed + 1
+      end
+    end
+  end
+  vim.notify(("Closed %d other buffer(s); kept %d modified buffer(s)."):format(closed, modified))
+end, { desc = "Close other buffers" })
+
+vim.api.nvim_create_user_command("BDeleteMissing", function()
+  local closed, modified = 0, 0
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    local name = vim.api.nvim_buf_get_name(bufnr)
+    if vim.bo[bufnr].buflisted and vim.bo[bufnr].buftype == "" and name ~= "" then
+      local stat = vim.uv.fs_stat(name)
+      if not stat or stat.type ~= "file" then
+        if vim.bo[bufnr].modified then
+          modified = modified + 1
+        else
+          vim.api.nvim_buf_delete(bufnr, {})
+          closed = closed + 1
+        end
+      end
+    end
+  end
+  vim.notify(("Closed %d missing-file buffer(s); kept %d modified buffer(s)."):format(closed, modified))
+end, { desc = "Close listed file buffers whose files no longer exist" })
+vim.keymap.set("n", "<space>bD", "<cmd>BDeleteMissing<CR>", { desc = "Close missing-file buffers" })
 
 vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>")
 
