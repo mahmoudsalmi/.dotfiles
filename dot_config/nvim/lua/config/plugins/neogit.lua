@@ -3,7 +3,6 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "sindrets/diffview.nvim",
-    "nvim-telescope/telescope.nvim",
   },
   cmd = { "Neogit", "NeogitLogCurrent", "NeogitCommit", "NeogitResetState" },
   keys = {
@@ -22,8 +21,8 @@ return {
           return
         end
 
-        -- Neogit's file-log command uses its current repository context, which
-        -- may otherwise still be Neovim's startup cwd rather than this buffer's repo.
+        -- Neogit's file-log command uses the current repository context; set it
+        -- from this buffer so logs work when Neovim started in a different repo.
         require("neogit.lib.git.repository").instance(root)
         vim.api.nvim_cmd({ cmd = "NeogitLogCurrent", args = { filename } }, {})
       end,
@@ -34,7 +33,8 @@ return {
     require("neogit").setup({
       integrations = {
         diffview = true,
-        telescope = true,
+        telescope = false,
+        mini_pick = true,
       },
       graph_style = "unicode",
     })
