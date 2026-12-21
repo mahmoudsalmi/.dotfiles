@@ -16,14 +16,15 @@ rex.bind("cmd+ctrl+down", "pane.resize", { direction = "down", amount = 5 })
 rex.bind("cmd+d", "pane.split.right")
 rex.bind("shift+cmd+d", "pane.split.down")
 rex.bind("ctrl+cmd+=", "pane.balance")
-rex.bind("cmd+shift+left_bracket", "pane.focus_previous")
-rex.bind("cmd+shift+right_bracket", "pane.focus_next")
+rex.bind("cmd+[", "pane.focus_previous")
+rex.bind("cmd+]", "pane.focus_next")
 
 -- Tabs and windows.
 rex.bind("ctrl+tab", "client.tab.next")
 rex.bind("ctrl+shift+tab", "client.tab.previous")
 rex.bind("cmd+t", "client.tab.new")
 rex.bind("cmd+n", "client.window.new")
+rex.bind("shift+cmd+n", "session.new")
 
 -- Ghostty terminal and application shortcuts.
 rex.bind("cmd+a", "pane.select_all")
@@ -36,9 +37,9 @@ rex.bind("ctrl+cmd+f", "client.window.fullscreen.toggle")
 rex.bind("shift+cmd+,", "client.config.reload")
 
 -- Font size.
-rex.bind("cmd+equal", "client.font.increase")
+rex.bind("cmd+=", "client.font.increase")
 rex.bind("cmd+plus", "client.font.increase")
-rex.bind("cmd+minus", "client.font.decrease")
+rex.bind("cmd+-", "client.font.decrease")
 rex.bind("cmd+0", "client.font.reset")
 
 -- Prompt and scrollback navigation.
