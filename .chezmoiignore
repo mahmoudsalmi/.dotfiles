@@ -14,6 +14,9 @@ docs
 .pi/agent/sessions/**
 .pi/agent/npm
 .pi/agent/npm/**
+# Pi's free work area is intentionally local and must never enter dotfiles.
+.pi/agent/work/
+.pi/agent/work/**
 .pi/agent/git
 .pi/agent/git/**
 .pi/agent/models-store.json

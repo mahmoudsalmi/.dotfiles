@@ -35,6 +35,7 @@ tools = "~/.config/mise/config.local.toml"
 [tasks.update]
 description = "Review dotfile updates, then update mise tools and native packages"
 run = 'sh "${XDG_CONFIG_HOME:-$HOME/.config}/mise/scripts/update.sh"'
+depends_post = ["pi:settings-check"]
 
 [tasks."install:packages"]
 description = "Install platform packages (btop via Homebrew on macOS)"
@@ -52,3 +53,15 @@ arg "[entry]" default="xterm-ghostty" env="MISE_TERMINFO_ENTRY" help="Local term
 flag "--system" help="Install system-wide on the remote host using sudo"
 '''
 run = 'bash "${XDG_CONFIG_HOME:-$HOME/.config}/mise/scripts/push-terminfo.sh"'
+
+[tasks."pi:settings-check"]
+description = "Validate user Pi settings against the schema matching the active Mise Pi version"
+run = 'node "$HOME/.config/mise/scripts/validate-pi-settings.mjs"'
+
+[tasks."pi:update"]
+description = "Select a Mise Pi version (default latest), install it, and validate settings"
+usage = '''
+flag "--version <version>" default="latest" help="Release version/prefix, or latest (default)"
+flag "--dry-run" help="Preview the selected version without changing the pin or installing"
+'''
+run = 'node "$HOME/.config/mise/scripts/update-pi.mjs"'

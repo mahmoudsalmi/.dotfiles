@@ -1,4 +1,5 @@
 {
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "github-copilot",
   "defaultModel": "gpt-6-luna",
@@ -26,7 +27,7 @@
     "npm:pi-jetbrains-junie-bridge"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
   },
   "terminal": {
     "showTerminalProgress": true
