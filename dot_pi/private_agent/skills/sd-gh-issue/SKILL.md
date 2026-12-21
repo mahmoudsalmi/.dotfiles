@@ -15,11 +15,11 @@ Script: `scripts/gh-issue.sh` (`preflight` | `list` | `fetch <n>`).
 1. **Preflight**: `gh-issue.sh preflight`. On failure, report the exact reason and stop
    (gh missing, not authenticated, not a GitHub repo).
 2. **Select the issue**
-   - Number or URL given → use it.
+   - Number or URL given → resolve it to a positive numeric issue number before calling the helper.
    - Otherwise `gh-issue.sh list` and show a compact numbered table
      (#, title, labels, updated, assignee); ask the user to pick one.
 3. **Fetch**: `gh-issue.sh fetch <n>` → `.temp/sd/gh-<n>/source/` (issue.json, issue.md,
-   linked branches, related PRs). If the issue is closed, say so and ask whether to continue.
+   linked branches, related PRs and lookup-status files). Failed linked-branch or related-PR lookups are marked unavailable and warned about; do not treat them as proof that no related work exists. If the issue is closed, say so and ask whether to continue.
 4. **Triage** with `sd-triage-workitem` (`key: gh-<n>`, `ref: #<n>`, `origin: gh`).
 5. **Decide with the user** based on the verdict (one question, explicit options):
    - `relevant` → "Start working on it?"  

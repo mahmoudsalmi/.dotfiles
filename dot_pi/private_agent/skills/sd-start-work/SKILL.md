@@ -21,8 +21,8 @@ Requires `wto`, `git`, `jq`; `tmux` optional.
    branch, base (`origin/<default>`), worktree location, Objective,
    Next Steps (from the brief), whether to auto-launch an agent in tmux.
    Allow the user to rename the branch.
-3. **Create**: `scripts/start-work.sh create <branch> <key> .temp/sd/<key>` → prints the worktree path.
-   Note: `wto new` **pushes the new branch to origin** and, inside tmux, creates a
+3. **Create**: `scripts/start-work.sh create <branch> <key> .temp/sd/<key>` → prints the worktree path. Keys must be a single lowercase kebab-case component (for example `gh-123`, `ado-4567`); the helper rejects path-like keys.
+   The helper fetches `origin` before creating the worktree and refuses to proceed if the fetch fails, avoiding a potentially stale base. Note: `wto new` **pushes the new branch to origin** and, inside tmux, creates a
    dedicated tmux session for the worktree (mention both in the plan of step 2).
    Update `branch`/`worktree` in `<path>/.work/<key>/brief.md` frontmatter.
 4. **Generate prompt**: use `sd-generate-prompt` with that brief, output

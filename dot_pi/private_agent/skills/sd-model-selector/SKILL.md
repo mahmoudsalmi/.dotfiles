@@ -30,7 +30,7 @@ Choose a classifier for the user's task and ordered priorities, not as an automa
 - **Cost-first:** Decider Flash (`pplx-decider-flash`) when minimizing classifier cost takes priority.
 - **Index-first:** Gemini Decision 2 (`gemini-decision-2`) only when the user values its higher public index score enough to justify the higher cost.
 
-The [research snapshot](../../work/findings/radius-decision-models.md) reported `cost.input` of 0.042 for both Microsoft and Jev, 0.01 for Decider Flash, and 0.1 for Gemini, with `cost.output` of 0 for all four. Units were unspecified. Recheck live input and output pricing on a common basis; do not infer units or treat this snapshot as authorization.
+Do not rely on saved model/pricing snapshots as current evidence. Recheck live input and output pricing on a common basis for every decision; do not infer units or treat old research notes as authorization.
 
 Artificial Analysis Decision Index v2.1 scores are neither percentages nor accuracy on the user's task. Radius aliases may not match the tested upstream versions. Refresh benchmark evidence before relying on it. For close calls or missing task evidence, recommend a small, labeled pilot on the same representative, non-sensitive cases. Compare agreement with human-reviewed choices, costly misroutes, abstentions, latency, context use, and cost.
 

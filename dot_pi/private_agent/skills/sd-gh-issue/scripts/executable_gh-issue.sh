@@ -24,13 +24,27 @@ case "$cmd" in
       -q '.[] | [.number, .title, ([.labels[].name]|join(",")), (.updatedAt[:10]), ([.assignees[].login]|join(","))] | @tsv'
     ;;
   fetch)
-    n="${1:?issue number}"; preflight >/dev/null
+    n="${1:?issue number}"
+    [[ "$n" =~ ^[1-9][0-9]*$ ]] || die "issue number must be a positive integer (resolve a URL to its numeric issue id first)"
+    preflight >/dev/null
     root="$(git rev-parse --show-toplevel)"; dir="$root/.temp/sd/gh-$n/source"; mkdir -p "$dir"
     gh issue view "$n" --json number,title,body,state,stateReason,labels,assignees,author,milestone,comments,url,createdAt,updatedAt \
       > "$dir/issue.json"
-    gh issue develop --list "$n" > "$dir/linked-branches.txt" 2>/dev/null || true
-    gh pr list --state all --search "$n in:body,title" --json number,title,state,url,headRefName \
-      > "$dir/related-prs.json" 2>/dev/null || echo '[]' > "$dir/related-prs.json"
+    if gh issue develop --list "$n" > "$dir/linked-branches.txt" 2>/dev/null; then
+      printf 'available\n' > "$dir/linked-branches.status"
+    else
+      : > "$dir/linked-branches.txt"
+      printf 'unavailable\n' > "$dir/linked-branches.status"
+      echo "gh-issue: linked branch lookup unavailable for issue $n; duplicate-work evidence is incomplete" >&2
+    fi
+    if gh pr list --state all --search "$n in:body,title" --json number,title,state,url,headRefName \
+      > "$dir/related-prs.json" 2>/dev/null; then
+      printf 'available\n' > "$dir/related-prs.status"
+    else
+      printf '[]\n' > "$dir/related-prs.json"
+      printf 'unavailable\n' > "$dir/related-prs.status"
+      echo "gh-issue: related PR lookup unavailable for issue $n; duplicate-work evidence is incomplete" >&2
+    fi
     jq -r '"# #\(.number) \(.title)\n\nState: \(.state) · Author: \(.author.login) · Labels: \([.labels[].name]|join(", "))\nURL: \(.url)\n\n\(.body)\n\n## Comments\n" + ([.comments[] | "### \(.author.login) — \(.createdAt)\n\n\(.body)\n"] | join("\n"))' \
       "$dir/issue.json" > "$dir/issue.md"
     echo "$(dirname "$dir")"

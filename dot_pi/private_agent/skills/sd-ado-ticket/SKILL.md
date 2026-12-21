@@ -16,11 +16,12 @@ Script: `scripts/ado-ticket.sh` (`preflight` | `fetch <id>`).
 1. **Preflight**: `ado-ticket.sh preflight`. On failure, report the exact fix
    (`az login`, `az extension add -n azure-devops`, `AZURE_DEVOPS_EXT_PAT`) and stop.
 2. **Ticket id is required** — no listing. If missing, ask for it
-   (accept `4567`, `AB#4567`, or a work item URL).
+   (accept `4567`, `AB#4567`, or a work item URL), then pass only the numeric id to the helper.
 3. **Fetch**: `ado-ticket.sh fetch <id>` → `.temp/sd/ado-<id>/source/`:
    `tree.md` (readable root + all descendants + comments), `tree.json`
-   (flat list with depth, state, non-hierarchy links such as PRs/commits),
-   `parent.json` (context only), `items/*.json` (raw).
+   (flat list with depth, state, comment-fetch status, non-hierarchy links such as PRs/commits),
+   `parent.json` (context only), `items/*.json` (raw). If comments cannot be fetched,
+   the tree marks that item's discussion as incomplete and emits a warning; do not treat it as an empty discussion.
 4. **Triage** with `sd-triage-workitem` (`key: ado-<id>`, `ref: AB#<id>`, `origin: ado`):
    - Analyze the whole sub-tree, not only the root: which children are done,
      still open, obsolete; the brief's Next Steps should map to open children.

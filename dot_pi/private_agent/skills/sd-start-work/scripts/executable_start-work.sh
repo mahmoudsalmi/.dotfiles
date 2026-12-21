@@ -22,10 +22,11 @@ case "$cmd" in
 
   create)
     branch="${1:?branch}"; key="${2:?key}"; brief="${3:?brief-dir}"
+    [[ "$key" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || die "key must be one lowercase kebab-case path component"
     [[ -f "$brief/brief.md" ]] || die "no brief.md in $brief"
     command -v wto >/dev/null || die "wto not installed"
     git check-ref-format --branch "$branch" >/dev/null || die "invalid branch: $branch"
-    git fetch --quiet origin || true
+    git fetch --quiet origin || die "could not fetch origin; refusing to create a worktree from potentially stale refs (check network, authentication, and remote configuration)"
     wto new -y "$branch" >&2
     path="$(wto status --format json | jq -r --arg b "$branch" '.worktrees[] | select(.branch==$b) | .path' | head -1)"
     [[ -n "$path" && -d "$path" ]] || die "cannot resolve worktree path for $branch"
