@@ -55,6 +55,10 @@ return {
         cmd = { "clangd", "--background-index", "--clang-tidy" },
       })
 
+      -- Angular Language Service complements the workspace-selected TS server
+      -- with Angular template diagnostics, completions, and navigation.
+      vim.lsp.config("angularls", {})
+
       -- YAML: schema validation for *.bu files.
       -- Butane (CoreOS/Fedora CoreOS) configs. Community schema by Relativ-IT.
       vim.lsp.config("yamlls", {
@@ -69,6 +73,7 @@ return {
 
       vim.lsp.enable("clangd")
       vim.lsp.enable("yamlls")
+      vim.lsp.enable("angularls")
 
       require 'mason'.setup({
         ui = {
@@ -80,7 +85,7 @@ return {
         }
       })
       require('mason-tool-installer').setup({
-        ensure_installed = { 'tree-sitter-cli', 'yaml-language-server' },
+        ensure_installed = { 'tree-sitter-cli', 'yaml-language-server', 'angular-language-server' },
         run_on_start = true,
         auto_update = false,
       })
