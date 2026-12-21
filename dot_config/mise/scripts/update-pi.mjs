@@ -38,6 +38,9 @@ try {
 } catch {
   fail(`Mise could not resolve Pi version '${requested}'.`);
 }
+if (!resolved) {
+  fail(`Mise has no available Pi release matching '${requested}'. Check availability with: mise latest pi@${requested}`);
+}
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(resolved)) {
   fail("Mise returned a version format this task does not recognize.");
 }
