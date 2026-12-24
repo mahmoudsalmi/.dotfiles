@@ -54,6 +54,16 @@ return {
       vim.lsp.config("clangd", {
         cmd = { "clangd", "--background-index", "--clang-tidy" },
       })
+      -- Rust toolchain binaries are supplied by mise through PATH. Keep the
+      -- rust-analyzer command unpinned so mise can honor project overrides.
+      vim.lsp.config("rust_analyzer", {
+        settings = {
+          ["rust-analyzer"] = {
+            cargo = { buildScripts = { enable = true } },
+            procMacro = { enable = true },
+          },
+        },
+      })
 
       -- Angular Language Service complements the workspace-selected TS server
       -- with Angular template diagnostics, completions, and navigation.
@@ -72,6 +82,8 @@ return {
       })
 
       vim.lsp.enable("clangd")
+      vim.lsp.enable("rust_analyzer")
+      vim.lsp.enable("tombi")
       vim.lsp.enable("yamlls")
       vim.lsp.enable("angularls")
 
